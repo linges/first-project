@@ -1,0 +1,77 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Simple Landing Page</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-row">
+			<h1 class="logo">BrandName</h1>
+			<nav class="nav">
+				<a href="#features">Features</a>
+				<a href="#pricing">Pricing</a>
+				<a href="#contact">Contact</a>
+				<a class="btn" href="#signup">Get Started</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section class="hero">
+			<div class="container">
+				<h2 class="hero-title">Build things faster.</h2>
+				<p class="hero-sub">A clean, responsive landing page template to get your idea online quickly.</p>
+				<a class="cta" href="#signup">Try it free</a>
+			</div>
+		</section>
+
+		<section id="features" class="features container">
+			<article class="feature">
+				<h3>Fast</h3>
+				<p>Optimized for performance and clarity.</p>
+			</article>
+			<article class="feature">
+				<h3>Responsive</h3>
+				<p>Looks great on phones, tablets, and desktops.</p>
+			</article>
+			<article class="feature">
+				<h3>Customizable</h3>
+				<p>Easily change colors, fonts, and content.</p>
+			</article>
+		</section>
+
+		<section id="signup" class="signup container">
+			<h3>Join our newsletter</h3>
+			<form id="signup-form" class="signup-form">
+				<input type="email" name="email" placeholder="Your email" required>
+				<button type="submit">Join</button>
+			</form>
+			<p id="signup-msg" class="muted" aria-live="polite"></p>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container footer-row">
+			<p>© 2025 BrandName — <a href="#contact">Contact</a></p>
+		</div>
+	</footer>
+
+	<script>
+		document.getElementById('signup-form').addEventListener('submit', function (e) {
+			e.preventDefault();
+			var email = this.email.value.trim();
+			var msg = document.getElementById('signup-msg');
+			if (!email) {
+				msg.textContent = 'Please enter a valid email.';
+				return;
+			}
+			msg.textContent = 'Thanks! We will email ' + email + '.';
+			this.reset();
+		});
+	</script>
+</body>
+</html>
